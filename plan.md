@@ -47,8 +47,8 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 ## Itération 3 : un peu de JS (Stimulus)
 
 - [x] L'aperçu « x par personne » se met à jour pendant la saisie
-- [ ] Sans JavaScript, le formulaire fonctionne toujours
-- [ ] Un parcours complet passe dans un vrai navigateur
+- [x] Sans JavaScript, le formulaire fonctionne toujours
+- [x] Un parcours complet passe dans un vrai navigateur
 
 ## Itération 4 : rembourser
 
