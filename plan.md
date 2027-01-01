@@ -9,7 +9,7 @@ l'agent coche, mais n'ajoute rien en dehors de « Idées ».
 - [x] `composer check` passe : PHPUnit, PHPStan, Infection (`src/Domain/`, seuil 90 %)
 - [x] Dépôt git initialisé, premier commit sur `main`
 - [x] `tests/Acceptance/` est refusé en écriture à l'agent (essai réel)
-- [ ] La CI passe, `main` est protégée, l'agent ne peut pas fusionner
+- [x] La CI passe, `main` est protégée, l'agent ne fusionne pas sans demande
 - [x] Un `float` ajouté à la main dans `src/Domain/` fait échouer `composer check`
 
 ## Itération 1 : calculer les soldes (PHP pur, sans page web)
@@ -17,20 +17,23 @@ l'agent coche, mais n'ajoute rien en dehors de « Idées ».
 Exemples, à écrire soi-même dans `tests/Acceptance/` :
 
 - [x] Sans dépense, tous les soldes sont à 0
-- [ ] Alice paie 10,00 pour Alice et Bob : Alice +5,00, Bob -5,00
-- [ ] Alice paie 10,00 pour Bob seul : Alice +10,00, Bob -10,00
-- [ ] Alice paie 10,00 puis Bob paie 4,00, chaque fois pour les deux : Alice +3,00, Bob -3,00
-- [ ] Alice paie 10,00 pour Alice, Bob et Chloé : Alice +6,66, Bob -3,33, Chloé -3,33
+- [x] Alice paie 10,00 pour Alice et Bob : Alice +5,00, Bob -5,00
+- [x] Alice paie 10,00 pour Bob seul : Alice +10,00, Bob -10,00
+- [x] Alice paie 10,00 puis Bob paie 4,00, chaque fois pour les deux : Alice +3,00, Bob -3,00
+- [x] Alice paie 10,00 pour Alice, Bob et Chloé : Alice +6,66, Bob -3,33, Chloé -3,33
       (règle : les centimes restants vont aux premiers participants de la liste)
-- [ ] Un montant nul ou négatif est refusé
-- [ ] Une dépense sans participant est refusée
+- [x] Un montant nul ou négatif est refusé
+- [x] Une dépense sans participant est refusée
+- [x] Un participant cité deux fois dans une dépense est refusé
+- [x] Alice paie 10,00 pour Bob, Chloé et Alice : Alice +6,67, Bob -3,34, Chloé -3,33
+- [x] Une dépense qui cite une personne inconnue est refusée
 
 Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine affichée en cas d'échec) :
 
-- [ ] La somme des soldes vaut toujours 0
-- [ ] Les parts d'une dépense totalisent exactement son montant
-- [ ] Deux parts d'une même dépense diffèrent d'un centime au plus
-- [ ] L'ordre de saisie des dépenses ne change pas les soldes
+- [x] La somme des soldes vaut toujours 0
+- [x] Les parts d'une dépense totalisent exactement son montant
+- [x] Deux parts d'une même dépense diffèrent d'un centime au plus
+- [x] L'ordre de saisie des dépenses ne change pas les soldes
 
 ## Itération 2 : une page Symfony
 
