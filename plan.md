@@ -52,7 +52,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 
 ## Itération 4 : rembourser
 
-- [ ] Proposer des virements qui ramènent tous les soldes à 0
+- [x] Proposer des virements qui ramènent tous les soldes à 0
 - [ ] Propriété : après ces virements, chaque solde vaut 0
 - [ ] Propriété : il y a au plus (nombre de personnes - 1) virements
 
