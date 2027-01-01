@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Domain\Centimes;
+use App\Domain\Depense;
+use App\Domain\DepotDepenses;
 use App\Domain\Soldes;
+use App\Form\DepenseType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -16,14 +21,29 @@ final class AccueilController extends AbstractController
     public function __construct(
         #[Autowire(param: 'app.personnes')]
         private readonly array $personnes,
+        private readonly DepotDepenses $depot,
     ) {
     }
 
-    #[Route('/', name: 'accueil', methods: ['GET'])]
-    public function __invoke(): Response
+    #[Route('/', name: 'accueil', methods: ['GET', 'POST'])]
+    public function __invoke(Request $request): Response
     {
+        $formulaire = $this->createForm(DepenseType::class);
+        $formulaire->handleRequest($request);
+
+        if ($formulaire->isSubmitted() && $formulaire->isValid()) {
+            /** @var array{payeur: string, montant: int, participants: list<string>} $saisie */
+            $saisie = $formulaire->getData();
+            $this->depot->ajouter(new Depense($saisie['payeur'], $saisie['montant'], $saisie['participants']));
+
+            return $this->redirectToRoute('accueil');
+        }
+
+        $soldes = Soldes::calculer($this->personnes, $this->depot->toutes());
+
         return $this->render('accueil.html.twig', [
-            'soldes' => Soldes::calculer($this->personnes, []),
+            'soldes' => array_map(Centimes::enTexte(...), $soldes),
+            'formulaire' => $formulaire,
         ]);
     }
 }

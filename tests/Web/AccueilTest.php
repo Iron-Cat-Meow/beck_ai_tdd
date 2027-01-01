@@ -19,4 +19,23 @@ final class AccueilTest extends WebTestCase
             $page->filter('#soldes li')->each(static fn (Crawler $ligne): string => $ligne->text()),
         );
     }
+
+    public function testLeFormulaireAjouteUneDepenseEtLesSoldesChangent(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/');
+
+        $client->submitForm('Ajouter', [
+            'depense[payeur]' => 'Alice',
+            'depense[montant]' => '10,00',
+            'depense[participants]' => ['Alice', 'Bob', 'Chloé'],
+        ]);
+        self::assertResponseRedirects('/');
+
+        $page = $client->followRedirect();
+        self::assertSame(
+            ['Alice : +6,66', 'Bob : -3,33', 'Chloé : -3,33'],
+            $page->filter('#soldes li')->each(static fn (Crawler $ligne): string => $ligne->text()),
+        );
+    }
 }
