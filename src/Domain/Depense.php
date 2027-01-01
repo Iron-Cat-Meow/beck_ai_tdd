@@ -21,6 +21,9 @@ final readonly class Depense
         if ([] === $participants) {
             throw new \InvalidArgumentException('Il faut au moins un participant.');
         }
+        if (array_unique($participants) !== $participants) {
+            throw new \InvalidArgumentException('Un participant ne peut être cité qu\'une fois.');
+        }
     }
 
     /**

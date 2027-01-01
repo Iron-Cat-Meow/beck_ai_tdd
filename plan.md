@@ -24,7 +24,7 @@ Exemples, à écrire soi-même dans `tests/Acceptance/` :
       (règle : les centimes restants vont aux premiers participants de la liste)
 - [x] Un montant nul ou négatif est refusé
 - [x] Une dépense sans participant est refusée
-- [ ] Un participant cité deux fois dans une dépense est refusé
+- [x] Un participant cité deux fois dans une dépense est refusé
 
 Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine affichée en cas d'échec) :
 
