@@ -37,11 +37,12 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 
 ## Itération 2 : une page Symfony
 
-- [ ] La page d'accueil affiche les soldes
-- [ ] Le formulaire ajoute une dépense, et les soldes changent
-- [ ] Un montant invalide affiche une erreur et n'enregistre rien
-- [ ] Un nom contenant du HTML est affiché échappé
-- [ ] Les dépenses sont conservées après rechargement (SQLite)
+- [x] La page d'accueil affiche les soldes
+- [x] Le formulaire ajoute une dépense, et les soldes changent
+- [x] Un montant invalide affiche une erreur et n'enregistre rien
+- [x] Un nom contenant du HTML est affiché échappé
+- [x] Une dépense envoyée sans payeur affiche une erreur
+- [x] Les dépenses sont conservées après rechargement (SQLite)
 
 ## Itération 3 : un peu de JS (Stimulus)
 

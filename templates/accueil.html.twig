@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partage de dépenses{% endblock %}
+
+{% block body %}
+    <h1>Soldes</h1>
+    <ul id="soldes">
+        {% for personne, solde in soldes %}
+            <li>{{ personne }} : {{ solde }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Nouvelle dépense</h2>
+    {{ form_start(formulaire) }}
+        {{ form_widget(formulaire) }}
+        <button>Ajouter</button>
+    {{ form_end(formulaire) }}
+{% endblock %}
