@@ -43,6 +43,22 @@ final class AccueilTest extends WebTestCase
         );
     }
 
+    public function testUneDepenseEnvoyeeSansPayeurAfficheUneErreur(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/');
+
+        // Le formulaire a toujours un payeur sélectionné : on fabrique donc la requête.
+        $client->request('POST', '/', ['depense' => [
+            'montant' => '10,00',
+            'participants' => ['Alice', 'Bob'],
+            '_token' => 'csrf-token',
+        ]]);
+
+        self::assertResponseIsUnprocessable();
+        self::assertSelectorTextContains('form', 'Il faut un payeur.');
+    }
+
     public function testUnNomContenantDuHtmlEstAfficheEchappe(): void
     {
         $client = self::createClient();

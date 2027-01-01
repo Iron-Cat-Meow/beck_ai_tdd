@@ -33,11 +33,11 @@ final class AccueilController extends AbstractController
         $formulaire->handleRequest($request);
 
         if ($formulaire->isSubmitted() && $formulaire->isValid()) {
-            /** @var array{payeur: string, montant: int, participants: list<string>} $saisie */
+            /** @var array{payeur: string|null, montant: int, participants: list<string>} $saisie */
             $saisie = $formulaire->getData();
 
             try {
-                $this->depot->ajouter(new Depense($saisie['payeur'], $saisie['montant'], $saisie['participants']));
+                $this->depot->ajouter(new Depense($saisie['payeur'] ?? '', $saisie['montant'], $saisie['participants']));
 
                 return $this->redirectToRoute('accueil');
             } catch (\InvalidArgumentException $refus) {

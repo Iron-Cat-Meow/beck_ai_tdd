@@ -41,7 +41,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 - [x] Le formulaire ajoute une dépense, et les soldes changent
 - [x] Un montant invalide affiche une erreur et n'enregistre rien
 - [x] Un nom contenant du HTML est affiché échappé
-- [ ] Une dépense envoyée sans payeur affiche une erreur
+- [x] Une dépense envoyée sans payeur affiche une erreur
 - [ ] Les dépenses sont conservées après rechargement (SQLite)
 
 ## Itération 3 : un peu de JS (Stimulus)
