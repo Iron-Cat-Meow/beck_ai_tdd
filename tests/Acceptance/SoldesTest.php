@@ -46,4 +46,13 @@ final class SoldesTest extends TestCase
 
         self::assertSame(['Alice' => 300, 'Bob' => -300], $soldes);
     }
+
+    public function testLesCentimesRestantsVontAuxPremiersParticipants(): void
+    {
+        $depense = new Depense('Alice', 1000, ['Alice', 'Bob', 'Chloé']);
+
+        $soldes = Soldes::calculer(['Alice', 'Bob', 'Chloé'], [$depense]);
+
+        self::assertSame(['Alice' => 666, 'Bob' => -333, 'Chloé' => -333], $soldes);
+    }
 }

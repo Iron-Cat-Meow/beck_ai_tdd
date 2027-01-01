@@ -16,4 +16,23 @@ final readonly class Depense
         public array $participants,
     ) {
     }
+
+    /**
+     * Les centimes restants vont aux premiers participants de la liste.
+     *
+     * @return array<string, int> part en centimes de chaque participant
+     */
+    public function parts(): array
+    {
+        $nombre = count($this->participants);
+        $part = intdiv($this->montant, $nombre);
+        $reste = $this->montant % $nombre;
+
+        $parts = [];
+        foreach ($this->participants as $rang => $participant) {
+            $parts[$participant] = $rang < $reste ? $part + 1 : $part;
+        }
+
+        return $parts;
+    }
 }

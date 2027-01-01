@@ -18,9 +18,8 @@ final class Soldes
 
         foreach ($depenses as $depense) {
             $soldes[$depense->payeur] += $depense->montant;
-            $part = intdiv($depense->montant, count($depense->participants));
 
-            foreach ($depense->participants as $participant) {
+            foreach ($depense->parts() as $participant => $part) {
                 $soldes[$participant] -= $part;
             }
         }
