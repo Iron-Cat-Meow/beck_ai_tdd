@@ -6,6 +6,7 @@ namespace App\Tests\Acceptance;
 
 use App\Domain\Depense;
 use App\Domain\Soldes;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 final class SoldesTest extends TestCase
@@ -54,5 +55,14 @@ final class SoldesTest extends TestCase
         $soldes = Soldes::calculer(['Alice', 'Bob', 'Chloé'], [$depense]);
 
         self::assertSame(['Alice' => 666, 'Bob' => -333, 'Chloé' => -333], $soldes);
+    }
+
+    #[TestWith([0])]
+    #[TestWith([-1])]
+    public function testUnMontantNulOuNegatifEstRefuse(int $montant): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new Depense('Alice', $montant, ['Alice', 'Bob']);
     }
 }

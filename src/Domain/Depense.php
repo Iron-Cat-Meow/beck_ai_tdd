@@ -15,6 +15,9 @@ final readonly class Depense
         public int $montant,
         public array $participants,
     ) {
+        if ($montant <= 0) {
+            throw new \InvalidArgumentException('Le montant doit être supérieur à zéro.');
+        }
     }
 
     /**
