@@ -13,6 +13,13 @@ use Symfony\Component\DomCrawler\Crawler;
 
 final class AccueilTest extends WebTestCase
 {
+    /** Chaque test part d'une base vide. */
+    protected function setUp(): void
+    {
+        $base = new \PDO('sqlite:'.dirname(__DIR__, 2).'/var/depenses_test'.(string) getenv('TEST_TOKEN').'.sqlite');
+        $base->exec('DROP TABLE IF EXISTS depense');
+    }
+
     public function testLaPageDAccueilAfficheLeSoldeDeChaquePersonne(): void
     {
         $page = self::createClient()->request('GET', '/');
@@ -37,6 +44,26 @@ final class AccueilTest extends WebTestCase
         self::assertResponseRedirects('/');
 
         $page = $client->followRedirect();
+        self::assertSame(
+            ['Alice : +6,66', 'Bob : -3,33', 'Chloé : -3,33'],
+            $page->filter('#soldes li')->each(static fn (Crawler $ligne): string => $ligne->text()),
+        );
+    }
+
+    public function testLesDepensesSontConserveesDUnNavigateurALAutre(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/');
+        $client->submitForm('Ajouter', [
+            'depense[payeur]' => 'Alice',
+            'depense[montant]' => '10,00',
+            'depense[participants]' => ['Alice', 'Bob', 'Chloé'],
+        ]);
+
+        // Sans ses cookies, le client est un nouveau navigateur.
+        $client->getCookieJar()->clear();
+        $page = $client->request('GET', '/');
+
         self::assertSame(
             ['Alice : +6,66', 'Bob : -3,33', 'Chloé : -3,33'],
             $page->filter('#soldes li')->each(static fn (Crawler $ligne): string => $ligne->text()),
