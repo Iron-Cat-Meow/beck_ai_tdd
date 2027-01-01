@@ -72,7 +72,7 @@ final class SoldesTest extends TestCase
 
         new Depense('Alice', 1000, []);
     }
-    
+
     public function testUnParticipantCiteDeuxFoisEstRefuse(): void
     {
         $this->expectException(\InvalidArgumentException::class);

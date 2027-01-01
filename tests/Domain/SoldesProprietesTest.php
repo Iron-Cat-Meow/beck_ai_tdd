@@ -38,6 +38,19 @@ final class SoldesProprietesTest extends TestCase
         }
     }
 
+    public function testDeuxPartsDUneDepenseDifferentDUnCentimeAuPlus(): void
+    {
+        foreach (self::graines() as $graine) {
+            foreach (self::depenses($graine) as $depense) {
+                foreach ($depense->parts() as $part) {
+                    foreach ($depense->parts() as $autrePart) {
+                        self::assertLessThanOrEqual(1, $part - $autrePart, 'GRAINE='.$graine);
+                    }
+                }
+            }
+        }
+    }
+
     /** @return list<int> */
     private static function graines(): array
     {
