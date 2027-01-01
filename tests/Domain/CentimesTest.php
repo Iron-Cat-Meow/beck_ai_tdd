@@ -50,4 +50,12 @@ final class CentimesTest extends TestCase
     {
         self::assertSame($texte, Centimes::enTexte($centimes));
     }
+
+    #[TestWith([0, '0,00'])]
+    #[TestWith([5, '0,05'])]
+    #[TestWith([334, '3,34'])]
+    public function testUnePartSAfficheEnEurosSansSigne(int $centimes, string $texte): void
+    {
+        self::assertSame($texte, Centimes::enTexteSansSigne($centimes));
+    }
 }

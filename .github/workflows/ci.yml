@@ -26,6 +26,9 @@ jobs:
 
             - run: composer install --no-interaction --prefer-dist --no-progress
 
+            # Pilote de Chrome, à la version du Chrome installé sur la machine de CI.
+            - run: vendor/bin/bdi browser:google-chrome drivers
+
             - run: composer check
 
     # Échoue dès qu'un test existant ou un fichier protégé change :
