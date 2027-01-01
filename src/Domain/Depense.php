@@ -18,6 +18,9 @@ final readonly class Depense
         if ($montant <= 0) {
             throw new \InvalidArgumentException('Le montant doit être supérieur à zéro.');
         }
+        if ([] === $participants) {
+            throw new \InvalidArgumentException('Il faut au moins un participant.');
+        }
     }
 
     /**

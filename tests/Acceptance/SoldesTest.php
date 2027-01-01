@@ -65,4 +65,11 @@ final class SoldesTest extends TestCase
 
         new Depense('Alice', $montant, ['Alice', 'Bob']);
     }
+
+    public function testUneDepenseSansParticipantEstRefusee(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new Depense('Alice', 1000, []);
+    }
 }
