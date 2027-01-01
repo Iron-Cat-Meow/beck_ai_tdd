@@ -34,4 +34,16 @@ final class SoldesTest extends TestCase
 
         self::assertSame(['Alice' => 1000, 'Bob' => -1000], $soldes);
     }
+
+    public function testLesDepensesSuccessivesSeCumulent(): void
+    {
+        $depenses = [
+            new Depense('Alice', 1000, ['Alice', 'Bob']),
+            new Depense('Bob', 400, ['Alice', 'Bob']),
+        ];
+
+        $soldes = Soldes::calculer(['Alice', 'Bob'], $depenses);
+
+        self::assertSame(['Alice' => 300, 'Bob' => -300], $soldes);
+    }
 }
