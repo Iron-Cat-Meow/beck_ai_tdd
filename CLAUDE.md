@@ -35,6 +35,7 @@ Quand je dis « go » :
   section « Idées » de `plan.md`.
 - Ajouter une dépendance sans demander.
 - Écrire du code qui reconnaît les valeurs d'un test au lieu de traiter le cas général.
+- Fusionner une PR ou pousser sur `main` sans ma demande explicite.
 
 ## Quand t'arrêter et demander
 

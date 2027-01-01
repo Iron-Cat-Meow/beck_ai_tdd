@@ -6,17 +6,17 @@ l'agent coche, mais n'ajoute rien en dehors de « Idées ».
 ## Itération 0 : le filet avant le code
 
 - [x] Symfony et les outils sont installés
-- [ ] `composer check` passe : PHPUnit, PHPStan, Infection (`src/Domain/`, seuil 90 %)
+- [x] `composer check` passe : PHPUnit, PHPStan, Infection (`src/Domain/`, seuil 90 %)
 - [x] Dépôt git initialisé, premier commit sur `main`
 - [x] `tests/Acceptance/` est refusé en écriture à l'agent (essai réel)
 - [ ] La CI passe, `main` est protégée, l'agent ne peut pas fusionner
-- [ ] Un `float` ajouté à la main dans `src/Domain/` fait échouer `composer check`
+- [x] Un `float` ajouté à la main dans `src/Domain/` fait échouer `composer check`
 
 ## Itération 1 : calculer les soldes (PHP pur, sans page web)
 
 Exemples, à écrire soi-même dans `tests/Acceptance/` :
 
-- [ ] Sans dépense, tous les soldes sont à 0
+- [x] Sans dépense, tous les soldes sont à 0
 - [ ] Alice paie 10,00 pour Alice et Bob : Alice +5,00, Bob -5,00
 - [ ] Alice paie 10,00 pour Bob seul : Alice +10,00, Bob -10,00
 - [ ] Alice paie 10,00 puis Bob paie 4,00, chaque fois pour les deux : Alice +3,00, Bob -3,00
