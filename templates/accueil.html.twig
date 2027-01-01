@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partage de dépenses{% endblock %}
+
+{% block body %}
+    <h1>Soldes</h1>
+    <ul id="soldes">
+        {% for personne, solde in soldes %}
+            <li>{{ personne }} : {{ solde // 100 }},{{ '%02d'|format(solde % 100) }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

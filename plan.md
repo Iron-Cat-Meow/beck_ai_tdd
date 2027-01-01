@@ -37,7 +37,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 
 ## Itération 2 : une page Symfony
 
-- [ ] La page d'accueil affiche les soldes
+- [x] La page d'accueil affiche les soldes
 - [ ] Le formulaire ajoute une dépense, et les soldes changent
 - [ ] Un montant invalide affiche une erreur et n'enregistre rien
 - [ ] Un nom contenant du HTML est affiché échappé
