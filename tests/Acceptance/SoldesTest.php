@@ -25,4 +25,13 @@ final class SoldesTest extends TestCase
 
         self::assertSame(['Alice' => 500, 'Bob' => -500], $soldes);
     }
+
+    public function testLePayeurPeutNePasParticiper(): void
+    {
+        $depense = new Depense('Alice', 1000, ['Bob']);
+
+        $soldes = Soldes::calculer(['Alice', 'Bob'], [$depense]);
+
+        self::assertSame(['Alice' => 1000, 'Bob' => -1000], $soldes);
+    }
 }
