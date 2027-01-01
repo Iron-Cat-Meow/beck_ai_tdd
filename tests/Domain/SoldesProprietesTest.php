@@ -29,6 +29,15 @@ final class SoldesProprietesTest extends TestCase
         }
     }
 
+    public function testLesPartsDUneDepenseTotalisentSonMontant(): void
+    {
+        foreach (self::graines() as $graine) {
+            foreach (self::depenses($graine) as $depense) {
+                self::assertSame($depense->montant, array_sum($depense->parts()), 'GRAINE='.$graine);
+            }
+        }
+    }
+
     /** @return list<int> */
     private static function graines(): array
     {

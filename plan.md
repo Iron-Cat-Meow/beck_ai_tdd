@@ -29,7 +29,7 @@ Exemples, à écrire soi-même dans `tests/Acceptance/` :
 Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine affichée en cas d'échec) :
 
 - [x] La somme des soldes vaut toujours 0
-- [ ] Les parts d'une dépense totalisent exactement son montant
+- [x] Les parts d'une dépense totalisent exactement son montant
 - [ ] Deux parts d'une même dépense diffèrent d'un centime au plus
 - [ ] L'ordre de saisie des dépenses ne change pas les soldes
 
