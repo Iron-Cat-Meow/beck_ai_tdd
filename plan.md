@@ -31,7 +31,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 - [x] La somme des soldes vaut toujours 0
 - [x] Les parts d'une dépense totalisent exactement son montant
 - [x] Deux parts d'une même dépense diffèrent d'un centime au plus
-- [ ] L'ordre de saisie des dépenses ne change pas les soldes
+- [x] L'ordre de saisie des dépenses ne change pas les soldes
 
 ## Itération 2 : une page Symfony
 

@@ -51,6 +51,20 @@ final class SoldesProprietesTest extends TestCase
         }
     }
 
+    public function testLOrdreDeSaisieNeChangePasLesSoldes(): void
+    {
+        foreach (self::graines() as $graine) {
+            $depenses = self::depenses($graine);
+            $melangees = (new Randomizer(new Mt19937($graine)))->shuffleArray($depenses);
+
+            self::assertSame(
+                Soldes::calculer(self::PERSONNES, $depenses),
+                Soldes::calculer(self::PERSONNES, $melangees),
+                'GRAINE='.$graine,
+            );
+        }
+    }
+
     /** @return list<int> */
     private static function graines(): array
     {
