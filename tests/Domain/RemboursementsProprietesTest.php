@@ -32,6 +32,19 @@ final class RemboursementsProprietesTest extends TestCase
         }
     }
 
+    public function testIlYAMoinsDeVirementsQueDePersonnes(): void
+    {
+        foreach (self::graines() as $graine) {
+            $soldes = self::soldes($graine);
+
+            self::assertLessThanOrEqual(
+                count($soldes) - 1,
+                count(Remboursements::proposer($soldes)),
+                'GRAINE='.$graine,
+            );
+        }
+    }
+
     /** @return list<int> */
     private static function graines(): array
     {

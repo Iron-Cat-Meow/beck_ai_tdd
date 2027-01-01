@@ -54,7 +54,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 
 - [x] Proposer des virements qui ramènent tous les soldes à 0
 - [x] Propriété : après ces virements, chaque solde vaut 0
-- [ ] Propriété : il y a au plus (nombre de personnes - 1) virements
+- [x] Propriété : il y a au plus (nombre de personnes - 1) virements
 
 ## À la fin de chaque itération (15 minutes)
 
