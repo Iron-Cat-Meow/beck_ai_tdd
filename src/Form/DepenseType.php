@@ -42,7 +42,11 @@ final class DepenseType extends AbstractType
                 try {
                     return Centimes::depuisTexte(is_string($texte) ? $texte : '');
                 } catch (\InvalidArgumentException $erreur) {
-                    throw new TransformationFailedException($erreur->getMessage(), previous: $erreur);
+                    throw new TransformationFailedException(
+                        $erreur->getMessage(),
+                        previous: $erreur,
+                        invalidMessage: $erreur->getMessage(),
+                    );
                 }
             },
         ));

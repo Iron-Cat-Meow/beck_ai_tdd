@@ -39,7 +39,7 @@ Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine aff
 
 - [x] La page d'accueil affiche les soldes
 - [x] Le formulaire ajoute une dépense, et les soldes changent
-- [ ] Un montant invalide affiche une erreur et n'enregistre rien
+- [x] Un montant invalide affiche une erreur et n'enregistre rien
 - [ ] Un nom contenant du HTML est affiché échappé
 - [ ] Les dépenses sont conservées après rechargement (SQLite)
 

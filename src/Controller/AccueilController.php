@@ -11,6 +11,7 @@ use App\Domain\Soldes;
 use App\Form\DepenseType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -34,9 +35,14 @@ final class AccueilController extends AbstractController
         if ($formulaire->isSubmitted() && $formulaire->isValid()) {
             /** @var array{payeur: string, montant: int, participants: list<string>} $saisie */
             $saisie = $formulaire->getData();
-            $this->depot->ajouter(new Depense($saisie['payeur'], $saisie['montant'], $saisie['participants']));
 
-            return $this->redirectToRoute('accueil');
+            try {
+                $this->depot->ajouter(new Depense($saisie['payeur'], $saisie['montant'], $saisie['participants']));
+
+                return $this->redirectToRoute('accueil');
+            } catch (\InvalidArgumentException $refus) {
+                $formulaire->addError(new FormError($refus->getMessage()));
+            }
         }
 
         $soldes = Soldes::calculer($this->personnes, $this->depot->toutes());
