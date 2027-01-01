@@ -79,4 +79,25 @@ final class SoldesTest extends TestCase
 
         new Depense('Alice', 1000, ['Alice', 'Bob', 'Bob']);
     }
+
+    public function testLePayeurNEstPasPrioritairePourLesCentimesRestants(): void
+    {
+        $depense = new Depense('Alice', 1000, ['Bob', 'Chloé', 'Alice']);
+
+        $soldes = Soldes::calculer(['Alice', 'Bob', 'Chloé'], [$depense]);
+
+        self::assertSame(['Alice' => 667, 'Bob' => -334, 'Chloé' => -333], $soldes);
+    }
+
+    /** @param list<string> $participants */
+    #[TestWith(['Zoé', ['Alice', 'Bob']])]
+    #[TestWith(['Alice', ['Alice', 'Zoé']])]
+    public function testUneDepenseQuiCiteUnePersonneInconnueEstRefusee(string $payeur, array $participants): void
+    {
+        $depense = new Depense($payeur, 1000, $participants);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        Soldes::calculer(['Alice', 'Bob'], [$depense]);
+    }
 }

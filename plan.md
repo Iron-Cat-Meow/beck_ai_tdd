@@ -25,6 +25,8 @@ Exemples, à écrire soi-même dans `tests/Acceptance/` :
 - [x] Un montant nul ou négatif est refusé
 - [x] Une dépense sans participant est refusée
 - [x] Un participant cité deux fois dans une dépense est refusé
+- [x] Alice paie 10,00 pour Bob, Chloé et Alice : Alice +6,67, Bob -3,34, Chloé -3,33
+- [x] Une dépense qui cite une personne inconnue est refusée
 
 Propriétés, vérifiées sur des centaines de dépenses aléatoires (graine affichée en cas d'échec) :
 

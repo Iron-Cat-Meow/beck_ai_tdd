@@ -17,6 +17,10 @@ final class Soldes
         $soldes = array_fill_keys($personnes, 0);
 
         foreach ($depenses as $depense) {
+            if ([] !== array_diff([$depense->payeur, ...$depense->participants], $personnes)) {
+                throw new \InvalidArgumentException('Une dépense cite une personne inconnue.');
+            }
+
             $soldes[$depense->payeur] += $depense->montant;
 
             foreach ($depense->parts() as $participant => $part) {
