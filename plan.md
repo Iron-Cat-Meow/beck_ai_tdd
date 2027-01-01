@@ -8,7 +8,7 @@ l'agent coche, mais n'ajoute rien en dehors de « Idées ».
 - [x] Symfony et les outils sont installés
 - [ ] `composer check` passe : PHPUnit, PHPStan, Infection (`src/Domain/`, seuil 90 %)
 - [x] Dépôt git initialisé, premier commit sur `main`
-- [ ] `tests/Acceptance/` est refusé en écriture à l'agent (essai réel)
+- [x] `tests/Acceptance/` est refusé en écriture à l'agent (essai réel)
 - [ ] La CI passe, `main` est protégée, l'agent ne peut pas fusionner
 - [ ] Un `float` ajouté à la main dans `src/Domain/` fait échouer `composer check`
 
