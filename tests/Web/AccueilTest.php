@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Web;
 
+use App\Controller\AccueilController;
+use App\Domain\DepotDepenses;
+use App\Form\DepenseType;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
@@ -38,6 +41,28 @@ final class AccueilTest extends WebTestCase
             ['Alice : +6,66', 'Bob : -3,33', 'Chloé : -3,33'],
             $page->filter('#soldes li')->each(static fn (Crawler $ligne): string => $ligne->text()),
         );
+    }
+
+    public function testUnNomContenantDuHtmlEstAfficheEchappe(): void
+    {
+        $client = self::createClient();
+        $conteneur = self::getContainer();
+        $personnes = ['<b>Zoé</b>', 'Bob'];
+
+        // La liste vient de la configuration : on la remplace pour ce test seulement.
+        $depot = $conteneur->get(DepotDepenses::class);
+        self::assertInstanceOf(DepotDepenses::class, $depot);
+        $controleur = new AccueilController($personnes, $depot);
+        $controleur->setContainer($conteneur);
+        $conteneur->set(AccueilController::class, $controleur);
+        $conteneur->set(DepenseType::class, new DepenseType($personnes));
+
+        $page = $client->request('GET', '/');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame('<b>Zoé</b> : 0,00', $page->filter('#soldes li')->first()->text());
+        self::assertSame('<b>Zoé</b>', $page->filter('option')->first()->text());
+        self::assertSelectorNotExists('b');
     }
 
     /** @param list<string> $participants */
