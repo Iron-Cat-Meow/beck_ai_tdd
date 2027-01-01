@@ -11,8 +11,13 @@
     </ul>
 
     <h2>Nouvelle dépense</h2>
-    {{ form_start(formulaire) }}
+    {{ form_start(formulaire, {attr: {
+        'data-controller': 'apercu',
+        'data-apercu-url-value': path('apercu'),
+        'data-action': 'input->apercu#actualiser',
+    }}) }}
         {{ form_widget(formulaire) }}
+        <p><output data-apercu-target="resultat"></output></p>
         <button>Ajouter</button>
     {{ form_end(formulaire) }}
 {% endblock %}

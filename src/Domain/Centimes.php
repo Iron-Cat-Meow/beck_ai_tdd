@@ -24,9 +24,13 @@ final class Centimes
 
     public static function enTexte(int $centimes): string
     {
-        $signe = ['-', '', '+'][($centimes <=> 0) + 1];
+        return ['-', '', '+'][($centimes <=> 0) + 1].self::enTexteSansSigne($centimes);
+    }
+
+    public static function enTexteSansSigne(int $centimes): string
+    {
         $valeur = abs($centimes);
 
-        return sprintf('%s%d,%02d', $signe, intdiv($valeur, 100), $valeur % 100);
+        return sprintf('%d,%02d', intdiv($valeur, 100), $valeur % 100);
     }
 }
